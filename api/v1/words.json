@@ -1,6 +1,22 @@
 {
   "data": [
     {
+      "id": "045",
+      "title": "比較利益",
+      "category": "日常經濟",
+      "life_context": "你做簡報和整理表格都比同事快，但做簡報時放棄的表格產量比較少，便優先負責簡報。",
+      "summary": "你做簡報和整理表格都比同事快，但做簡報時放棄的表格產量比較少，便優先負責簡報。這個日常選擇，藏著什麼值得重新觀察的細節？",
+      "act1": "比較利益是指，某人或某地生產一樣東西時，放棄其他東西的代價，比另一方更低。\n\n它比較的是機會成本；即使一個人在每件事上都做得比較快，雙方仍可能透過適當分工受益。",
+      "act2": "自編示意：你做簡報和整理表格都比同事快，但做簡報時放棄的表格產量比較少，便優先負責簡報。\n\n分工要比較雙方各自放棄什麼，再找交換條件；只看誰做得快，還不足以判斷怎樣合作較划算。",
+      "act3": "比較利益不同於絕對優勢；前者看相對代價，後者看誰能以較少資源完成同樣產出。\n\n日常分工前，可列出兩人做同樣任務所需時間，也把協調、品質與公平納入考量，而非只算速度。",
+      "primary_source_url": "https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices",
+      "source_count": 2,
+      "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-045",
+      "published_date": "2026-12-16",
+      "is_test": false,
+      "updated_at": "2026-12-16T21:01:02+08:00"
+    },
+    {
       "id": "044",
       "title": "囚徒困境",
       "category": "日常經濟",
@@ -738,5 +754,5 @@
     }
   ],
   "next_cursor": null,
-  "total": 46
+  "total": 47
 }
