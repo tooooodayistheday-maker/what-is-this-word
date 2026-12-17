@@ -1,6 +1,22 @@
 {
   "data": [
     {
+      "id": "046",
+      "title": "公共財",
+      "category": "日常經濟",
+      "life_context": "社區一起出資裝設巷道照明，沒有出錢的住戶走過時，也能享受到路燈帶來的光。",
+      "summary": "社區一起出資裝設巷道照明，沒有出錢的住戶走過時，也能享受到路燈帶來的光。這個日常選擇，藏著什麼值得重新觀察的細節？",
+      "act1": "公共財在經濟學上有兩個特徵：不容易排除他人使用，而且多一個人享用，通常不會減少別人的份。\n\n因為付費與受益不易綁在一起，可能出現有人享受成果卻不分擔成本，使供給面臨困難。",
+      "act2": "自編示意：社區一起出資裝設巷道照明，沒有出錢的住戶走過時，也能享受到路燈帶來的光。\n\n同一盞燈能讓多人同時受益，卻難逐一向路人收費；這有助理解為什麼公共服務需要集體協調。",
+      "act3": "公共財不等於所有政府提供的東西；擁擠道路或限量設施，可能有競爭使用與容量限制。\n\n判斷時先問：能不能把人排除在外？多一個使用者，會不會減少別人的使用機會？",
+      "primary_source_url": "https://openstax.org/books/principles-economics-3e/pages/13-3-public-goods",
+      "source_count": 2,
+      "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-046",
+      "published_date": "2026-12-17",
+      "is_test": false,
+      "updated_at": "2026-12-17T21:00:58+08:00"
+    },
+    {
       "id": "045",
       "title": "比較利益",
       "category": "日常經濟",
@@ -754,5 +770,5 @@
     }
   ],
   "next_cursor": null,
-  "total": 47
+  "total": 48
 }
