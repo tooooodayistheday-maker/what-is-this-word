@@ -36,6 +36,13 @@
       "updated_at": "2026-12-17T21:00:58+08:00"
     },
     {
+      "id": "海洋知識",
+      "title": "海洋知識",
+      "count": 1,
+      "published_date": "2026-12-18",
+      "updated_at": "2026-12-18T14:46:57+08:00"
+    },
+    {
       "id": "society",
       "title": "社會與日常",
       "count": 6,
@@ -58,5 +65,5 @@
     }
   ],
   "next_cursor": null,
-  "total": 8
+  "total": 9
 }
