@@ -1,16 +1,16 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>WorksHub+ 內容 API v1 文件</title><style>body{max-width:1050px;margin:40px auto;padding:0 24px;font:17px/1.8 system-ui;color:#292333;background:#faf9f4}h1,h2{line-height:1.4}h2{margin-top:55px;border-top:1px solid #ccc;padding-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eeede7;padding:18px;font:14px/1.7 monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:10px;text-align:left}a{overflow-wrap:anywhere}</style><h1>WorksHub+ 內容 API v1</h1><p>兩組 GET-only、伺服器對伺服器 API。憑證另行提供，本文不含金鑰。第一版是公開 GitHub Pages JSON；第二版支援驗證、查詢與游標分頁。</p><h2>中台欄位對應</h2><ul><li>資料陣列路徑：<code>data</code>（JSONPath：<code>$.data</code>）</li><li>下一頁游標回應路徑：<code>next_cursor</code>（JSONPath：<code>$.next_cursor</code>）</li><li>下一次請求的 query 名稱：<code>cursor</code></li><li><code>next_cursor = null</code> 停止抓取。空 cursor 視為第一頁；不要自行拆解或修改游標。</li><li><code>total</code> 是篩選後、分頁前的總筆數；每頁筆數是 <code>data.length</code>。</li></ul><p>這裡提供常見的根層 next_cursor 格式。仍需你在 WorksHub+ 建測試連接器，確認中台實際接受的游標設定。</p><h2>第二版驗證：每次擇一</h2><pre>Authorization: Bearer ${BEARER_TOKEN}
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="canonical" href="https://word.tooooodayistheday.com/api-docs.html"><title>WorksHub+ 內容 API v1 文件</title><style>body{max-width:1050px;margin:40px auto;padding:0 24px;font:17px/1.8 system-ui;color:#292333;background:#faf9f4}h1,h2{line-height:1.4}h2{margin-top:55px;border-top:1px solid #ccc;padding-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eeede7;padding:18px;font:14px/1.7 monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:10px;text-align:left}a{overflow-wrap:anywhere}</style><h1>WorksHub+ 內容 API v1</h1><p>兩組 GET-only、伺服器對伺服器 API。憑證另行提供，本文不含金鑰。第一版是公開 GitHub Pages JSON；第二版支援驗證、查詢與游標分頁。</p><h2>中台欄位對應</h2><ul><li>資料陣列路徑：<code>data</code>（JSONPath：<code>$.data</code>）</li><li>下一頁游標回應路徑：<code>next_cursor</code>（JSONPath：<code>$.next_cursor</code>）</li><li>下一次請求的 query 名稱：<code>cursor</code></li><li><code>next_cursor = null</code> 停止抓取。空 cursor 視為第一頁；不要自行拆解或修改游標。</li><li><code>total</code> 是篩選後、分頁前的總筆數；每頁筆數是 <code>data.length</code>。</li></ul><p>這裡提供常見的根層 next_cursor 格式。仍需你在 WorksHub+ 建測試連接器，確認中台實際接受的游標設定。</p><h2>第二版驗證：每次擇一</h2><pre>Authorization: Bearer ${BEARER_TOKEN}
 
 X-API-Key: ${API_KEY}
 
 Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中台分別填入 username 與 password，由中台組出 Base64。請勿把憑證放在 URL/query 中。Worker 憑證只由環境 Secret bindings 讀取，不寫進程式、公開檔案或本文。每組服務使用各自的測試憑證。若同時送 Authorization 與 X-API-Key，回 401，避免驗證方式混淆。</p><pre>HTTP 401
-{"error":{"code":"unauthorized","message":"缺少或無效的驗證憑證；請擇一使用 Bearer、X-API-Key 或 Basic Auth。"}}</pre><h2>清單查詢參數</h2><table><tr><th>參數</th><th>規則</th></tr><tr><td>limit</td><td>預設 20；1–50 的整數，超過範圍回 400。</td></tr><tr><td>cursor</td><td>使用上一頁回應的 next_cursor；其他篩選條件維持一致。可以調整 limit。</td></tr><tr><td>category</td><td>分類名稱或 categories 回應的 id，例如 psychology、engineering、integration-test。空白表示不篩選。</td></tr><tr><td>q</td><td>標題、摘要、情境與正文的關鍵字；不區分英文字母大小寫，上限 200 字元。</td></tr><tr><td>updated_after</td><td>ISO 日期或含時區的完整時間；僅回 updated_at 嚴格晚於該時間的資料。只有日期時，視為台灣時間 00:00:00。使用 URL encoding，避免 +08:00 的加號變成空白。</td></tr></table><p>清單依 published_date 降冪、id 降冪排序。改變 category、q 或 updated_after 後，必須清除 cursor。資料來源更新使游標快照過期時回 400/cursor_expired，請從第一頁重抓。未支援或重複的參數回 400。</p><h2>這個詞，是什麼？</h2><p>第二版 API Base：<a href="https://workshub-word-notes-api.tooooodayistheday.chatgpt.site">https://workshub-word-notes-api.tooooodayistheday.chatgpt.site</a></p><p>第一版不分頁清單：<a href="https://tooooodayistheday-maker.github.io/what-is-this-word/api/v1/words.json">words.json</a>。本次樣本 25 筆（含 1 筆測試資料）；日後以回應 total 為準。</p><h3>GET /api/v1/words — 清單</h3><pre>curl &quot;https://workshub-word-notes-api.tooooodayistheday.chatgpt.site/api/v1/words?limit=2&quot; \
+{"error":{"code":"unauthorized","message":"缺少或無效的驗證憑證；請擇一使用 Bearer、X-API-Key 或 Basic Auth。"}}</pre><h2>清單查詢參數</h2><table><tr><th>參數</th><th>規則</th></tr><tr><td>limit</td><td>預設 20；1–50 的整數，超過範圍回 400。</td></tr><tr><td>cursor</td><td>使用上一頁回應的 next_cursor；其他篩選條件維持一致。可以調整 limit。</td></tr><tr><td>category</td><td>分類名稱或 categories 回應的 id，例如 psychology、engineering、integration-test。空白表示不篩選。</td></tr><tr><td>q</td><td>標題、摘要、情境與正文的關鍵字；不區分英文字母大小寫，上限 200 字元。</td></tr><tr><td>updated_after</td><td>ISO 日期或含時區的完整時間；僅回 updated_at 嚴格晚於該時間的資料。只有日期時，視為台灣時間 00:00:00。使用 URL encoding，避免 +08:00 的加號變成空白。</td></tr></table><p>清單依 published_date 降冪、id 降冪排序。改變 category、q 或 updated_after 後，必須清除 cursor。資料來源更新使游標快照過期時回 400/cursor_expired，請從第一頁重抓。未支援或重複的參數回 400。</p><h2>這個詞，是什麼？</h2><p>第二版 API Base：<a href="https://workshub-word-notes-api.tooooodayistheday.chatgpt.site">https://workshub-word-notes-api.tooooodayistheday.chatgpt.site</a></p><p>第一版不分頁清單：<a href="https://word.tooooodayistheday.com/api/v1/words.json">words.json</a>。本次樣本 25 筆（含 1 筆測試資料）；日後以回應 total 為準。</p><h3>GET /api/v1/words — 清單</h3><pre>curl &quot;https://workshub-word-notes-api.tooooodayistheday.chatgpt.site/api/v1/words?limit=2&quot; \
   -H &quot;Authorization: Bearer ${WORDS_BEARER_TOKEN}&quot;</pre><pre>{
   &quot;data&quot;: [
     {
       &quot;id&quot;: &quot;integration-utf8&quot;,
       &quot;title&quot;: &quot;整合欄位測試：中文與 emoji 🦫📚&quot;,
       &quot;category&quot;: &quot;整合測試&quot;,
-      &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/what-is-this-word/api-test.html&quot;,
+      &quot;url&quot;: &quot;https://word.tooooodayistheday.com/api-test.html&quot;,
       &quot;published_date&quot;: &quot;2026-11-23&quot;,
       &quot;primary_source_url&quot;: &quot;&quot;,
       &quot;source_count&quot;: 0,
@@ -33,7 +33,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
       &quot;act3&quot;: &quot;公地悲劇並非單純指涉個人道德敗壞或自私，而是共享資源缺乏有效規範與誘因機制時，集體面臨的結構性困境。\n\n日常觀察時，可以思考團體中是否存在合適的激勵制度與互惠機制，能促使大家主動維護共享設施而非坐享其成。&quot;,
       &quot;primary_source_url&quot;: &quot;https://pubmed.ncbi.nlm.nih.gov/42776033/&quot;,
       &quot;source_count&quot;: 3,
-      &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/what-is-this-word/#term-023&quot;,
+      &quot;url&quot;: &quot;https://word.tooooodayistheday.com/#term-023&quot;,
       &quot;published_date&quot;: &quot;2026-11-22&quot;,
       &quot;is_test&quot;: false,
       &quot;updated_at&quot;: &quot;2026-11-23T17:18:54+08:00&quot;
@@ -48,12 +48,12 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;category&quot;: &quot;城市與空間&quot;,
   &quot;life_context&quot;: &quot;如果買菜、上學和散步，都能從家裡走路到達，一天會有什麼不同？&quot;,
   &quot;summary&quot;: &quot;如果買菜、看診、散步和接孩子，都能在住家附近完成，一天會有什麼不同？走得到不一定代表人人都好走，從一趟日常出門，想想你理想中的生活圈。&quot;,
-  &quot;act1&quot;: &quot;十五分鐘城市是指居民透過步行或騎自行車，在十五分鐘內就能抵達並滿足日常基本生活需求的都市規劃概念。\n\n此概念在研究與規劃中備受關注，核心在於透過密度、多樣性與設計三項要素，達成多功能鄰里的就近可及性。\n\n詞彙網站首頁：https://tooooodayistheday-maker.github.io/what-is-this-word/&quot;,
+  &quot;act1&quot;: &quot;十五分鐘城市是指居民透過步行或騎自行車，在十五分鐘內就能抵達並滿足日常基本生活需求的都市規劃概念。\n\n此概念在研究與規劃中備受關注，核心在於透過密度、多樣性與設計三項要素，達成多功能鄰里的就近可及性。\n\n詞彙網站首頁：https://word.tooooodayistheday.com/&quot;,
   &quot;act2&quot;: &quot;自編示意：小林住在複合生活圈，早上下樓散步就能採買生鮮並送小孩上學，傍晚還能步行到口袋公園散步休憩。\n\n這個情境的核心細節在於各類日常機能與休閒綠地皆在短程徒步範圍內，不必依賴開車即可滿足每日活動。&quot;,
   &quot;act3&quot;: &quot;容易混淆的是它不只是市中心步行便利，若忽略外圍市郊的高汽車依賴，或欠缺自然綠地與生物多樣性，便不算完整實踐。\n\n日常可觀察周遭除了商家外，是否擁有具生態價值的口袋公園或社區花園，並思考不同社群是否享有平等的綠意空間。&quot;,
   &quot;primary_source_url&quot;: &quot;https://pubmed.ncbi.nlm.nih.gov/42338527/&quot;,
   &quot;source_count&quot;: 3,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/what-is-this-word/#term-017&quot;,
+  &quot;url&quot;: &quot;https://word.tooooodayistheday.com/#term-017&quot;,
   &quot;published_date&quot;: &quot;2026-11-16&quot;,
   &quot;is_test&quot;: false,
   &quot;updated_at&quot;: &quot;2026-11-23T17:18:54+08:00&quot;
@@ -69,7 +69,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;act3&quot;: &quot;公地悲劇並非單純指涉個人道德敗壞或自私，而是共享資源缺乏有效規範與誘因機制時，集體面臨的結構性困境。\n\n日常觀察時，可以思考團體中是否存在合適的激勵制度與互惠機制，能促使大家主動維護共享設施而非坐享其成。&quot;,
   &quot;primary_source_url&quot;: &quot;https://pubmed.ncbi.nlm.nih.gov/42776033/&quot;,
   &quot;source_count&quot;: 3,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/what-is-this-word/#term-023&quot;,
+  &quot;url&quot;: &quot;https://word.tooooodayistheday.com/#term-023&quot;,
   &quot;published_date&quot;: &quot;2026-11-22&quot;,
   &quot;is_test&quot;: false,
   &quot;updated_at&quot;: &quot;2026-11-23T17:18:54+08:00&quot;
@@ -85,7 +85,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;act3&quot;: &quot;下次經過廣場、車站或公園，可以試著問三個問題：\n\n① 這個設計方便了誰，又讓誰更難使用？\n② 它處理的是安全需求，還是把某些人趕到別處？\n③ 有沒有兼顧安全、無障礙與休息需求的做法？\n\n討論時也可以這樣說：「我想了解這項設計的用途，以及是否有更包容的替代方案。」\n\n不是替每個設施貼標籤，而是多看見公共空間裡，不同人的使用需要。&quot;,
   &quot;primary_source_url&quot;: &quot;https://www.unsw.edu.au/newsroom/news/2020/08/defensive-architecture-design-its-most-hostile&quot;,
   &quot;source_count&quot;: 2,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/what-is-this-word/#term-003&quot;,
+  &quot;url&quot;: &quot;https://word.tooooodayistheday.com/#term-003&quot;,
   &quot;published_date&quot;: &quot;2026-11-01&quot;,
   &quot;is_test&quot;: false,
   &quot;updated_at&quot;: &quot;2026-11-23T17:18:54+08:00&quot;
@@ -144,7 +144,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   ],
   &quot;next_cursor&quot;: null,
   &quot;total&quot;: 7
-}</pre><p><a href="https://tooooodayistheday-maker.github.io/what-is-this-word/api/v1/openapi.json">下載此 API 的 OpenAPI 3.1 文件</a></p><h2>河狸冷知識</h2><p>第二版 API Base：<a href="https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site">https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site</a></p><p>第一版不分頁清單：<a href="https://tooooodayistheday-maker.github.io/beaver-encyclopedia/api/v1/facts.json">facts.json</a>。本次樣本 61 筆（含 1 筆測試資料）；日後以回應 total 為準。</p><h3>GET /api/v1/facts — 清單</h3><pre>curl &quot;https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site/api/v1/facts?limit=2&quot; \
+}</pre><p><a href="https://word.tooooodayistheday.com/api/v1/openapi.json">下載此 API 的 OpenAPI 3.1 文件</a></p><h2>河狸冷知識</h2><p>第二版 API Base：<a href="https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site">https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site</a></p><p>第一版不分頁清單：<a href="https://beaver.tooooodayistheday.com/api/v1/facts.json">facts.json</a>。本次樣本 61 筆（含 1 筆測試資料）；日後以回應 total 為準。</p><h3>GET /api/v1/facts — 清單</h3><pre>curl &quot;https://workshub-beaver-facts-api.tooooodayistheday.chatgpt.site/api/v1/facts?limit=2&quot; \
   -H &quot;Authorization: Bearer ${FACTS_BEARER_TOKEN}&quot;</pre><pre>{
   &quot;data&quot;: [
     {
@@ -156,7 +156,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
       &quot;source_name&quot;: &quot;美國國家公園管理局・阿卡迪亞&quot;,
       &quot;source_url&quot;: &quot;https://www.nps.gov/articles/north-american-beaver-acadia.htm&quot;,
       &quot;threads_url&quot;: &quot;https://www.threads.com/@tooooodayistheday/post/DgE6AzJHRKo&quot;,
-      &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/beaver-encyclopedia/#fact=threads-17959604640337125&quot;,
+      &quot;url&quot;: &quot;https://beaver.tooooodayistheday.com/#fact=threads-17959604640337125&quot;,
       &quot;published_date&quot;: &quot;2026-11-23&quot;,
       &quot;primary_source_url&quot;: &quot;https://www.nps.gov/articles/north-american-beaver-acadia.htm&quot;,
       &quot;source_count&quot;: 1,
@@ -167,7 +167,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
       &quot;id&quot;: &quot;integration-utf8&quot;,
       &quot;title&quot;: &quot;整合欄位測試：中文與 emoji 🦫📚&quot;,
       &quot;category&quot;: &quot;整合測試&quot;,
-      &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/beaver-encyclopedia/api-test.html&quot;,
+      &quot;url&quot;: &quot;https://beaver.tooooodayistheday.com/api-test.html&quot;,
       &quot;published_date&quot;: &quot;2026-11-23&quot;,
       &quot;primary_source_url&quot;: &quot;&quot;,
       &quot;source_count&quot;: 0,
@@ -192,7 +192,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;source_name&quot;: &quot;Smithsonian’s National Zoo · Beaver&quot;,
   &quot;source_url&quot;: &quot;https://nationalzoo.si.edu/animals/beaver&quot;,
   &quot;threads_url&quot;: &quot;&quot;,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/beaver-encyclopedia/#fact=orange&quot;,
+  &quot;url&quot;: &quot;https://beaver.tooooodayistheday.com/#fact=orange&quot;,
   &quot;published_date&quot;: &quot;2026-10-28&quot;,
   &quot;primary_source_url&quot;: &quot;https://nationalzoo.si.edu/animals/beaver&quot;,
   &quot;source_count&quot;: 1,
@@ -208,7 +208,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;source_name&quot;: &quot;美國國家公園管理局・阿卡迪亞&quot;,
   &quot;source_url&quot;: &quot;https://www.nps.gov/articles/north-american-beaver-acadia.htm&quot;,
   &quot;threads_url&quot;: &quot;https://www.threads.com/@tooooodayistheday/post/DgE6AzJHRKo&quot;,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/beaver-encyclopedia/#fact=threads-17959604640337125&quot;,
+  &quot;url&quot;: &quot;https://beaver.tooooodayistheday.com/#fact=threads-17959604640337125&quot;,
   &quot;published_date&quot;: &quot;2026-11-23&quot;,
   &quot;primary_source_url&quot;: &quot;https://www.nps.gov/articles/north-american-beaver-acadia.htm&quot;,
   &quot;source_count&quot;: 1,
@@ -224,7 +224,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   &quot;source_name&quot;: &quot;美國國家公園署 · 河狸自然史&quot;,
   &quot;source_url&quot;: &quot;https://www.nps.gov/glac/learn/education/beaver-natural-history-narrative.htm&quot;,
   &quot;threads_url&quot;: &quot;&quot;,
-  &quot;url&quot;: &quot;https://tooooodayistheday-maker.github.io/beaver-encyclopedia/#fact=rodent&quot;,
+  &quot;url&quot;: &quot;https://beaver.tooooodayistheday.com/#fact=rodent&quot;,
   &quot;published_date&quot;: &quot;2026-10-28&quot;,
   &quot;primary_source_url&quot;: &quot;https://www.nps.gov/glac/learn/education/beaver-natural-history-narrative.htm&quot;,
   &quot;source_count&quot;: 1,
@@ -285,7 +285,7 @@ Authorization: Basic ${BASE64_USERNAME_COLON_PASSWORD}</pre><p>Basic 請在中�
   ],
   &quot;next_cursor&quot;: null,
   &quot;total&quot;: 7
-}</pre><p><a href="https://tooooodayistheday-maker.github.io/beaver-encyclopedia/api/v1/openapi.json">下載此 API 的 OpenAPI 3.1 文件</a></p><h2>第一版固定 JSON 路徑</h2><pre>詞彙網站：
+}</pre><p><a href="https://beaver.tooooodayistheday.com/api/v1/openapi.json">下載此 API 的 OpenAPI 3.1 文件</a></p><h2>第一版固定 JSON 路徑</h2><pre>詞彙網站：
 /api/v1/words.json
 /api/v1/words/017.json
 /api/v1/words/latest.json
