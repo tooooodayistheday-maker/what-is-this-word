@@ -1,16 +1,16 @@
 {
-  "id": "049",
-  "title": "通貨膨脹",
+  "id": "050",
+  "title": "需求價格彈性",
   "category": "日常經濟",
-  "life_context": "你發現早餐、交通與日用品陸續變貴，同樣一筆生活費，能安排的消費比以前少。",
-  "summary": "你發現早餐、交通與日用品陸續變貴，同樣一筆生活費，能安排的消費比以前少。這個日常選擇，藏著什麼值得重新觀察的細節？",
-  "act1": "通貨膨脹是整體物價水準在一段時間內上升；同樣金額能買到的商品與服務，通常因此變少。\n\n觀察它需要追蹤一組商品與服務的價格變化，而不能只憑某一家店或某一樣商品漲價下結論。",
-  "act2": "自編示意：你發現早餐、交通與日用品陸續變貴，同樣一筆生活費，能安排的消費比以前少。\n\n這是理解購買力變化的生活例子；每個人的消費組合不同，感受到的漲價幅度也可能不同。",
-  "act3": "通膨率下降，通常是物價上漲速度變慢，不代表價格已回到原來水準，也不代表每樣東西都降價。\n\n閱讀物價新聞時，留意比較期間、指數涵蓋哪些項目，以及談的是價格水準還是上漲速度。",
-  "primary_source_url": "https://openstax.org/books/principles-economics-3e/pages/22-1-tracking-inflation",
+  "life_context": "常喝的飲料漲價後，你立刻改買隔壁店；另一位客人則照買，因為附近沒有適合的替代品。",
+  "summary": "常喝的飲料漲價後，你立刻改買隔壁店；另一位客人則照買，因為附近沒有適合的替代品。這個日常選擇，藏著什麼值得重新觀察的細節？",
+  "act1": "需求價格彈性衡量價格改變時，需求量會有多大反應；比較的是百分比變動，不是單純少賣幾件。\n\n替代品是否容易取得、商品的用途與調整時間，都可能影響消費者對價格變動的反應程度。",
+  "act2": "自編示意：常喝的飲料漲價後，你立刻改買隔壁店；另一位客人則照買，因為附近沒有適合的替代品。\n\n同樣的漲價，可能面對不同的購買反應；店家不能只看價格變高，就認定總收入一定增加。",
+  "act3": "需求量少掉很多，不一定代表彈性大，還要相對於漲價幅度；促銷效果也可能受其他因素影響。\n\n觀察價格調整時，可先問替代選項有哪些、能否延後購買，以及比較期間是否同時發生其他改變。",
+  "primary_source_url": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply",
   "source_count": 2,
-  "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-049",
-  "published_date": "2026-12-20",
+  "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-050",
+  "published_date": "2026-12-21",
   "is_test": false,
-  "updated_at": "2026-12-20T21:02:08+08:00"
+  "updated_at": "2026-12-21T21:01:41+08:00"
 }
