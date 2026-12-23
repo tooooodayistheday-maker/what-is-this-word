@@ -1,0 +1,16 @@
+{
+  "id": "052",
+  "title": "道德風險",
+  "category": "日常經濟",
+  "life_context": "租借器材的人知道損壞費用全由別人吸收，因此使用時比自己負擔維修費時更不小心。",
+  "summary": "租借器材的人知道損壞費用全由別人吸收，因此使用時比自己負擔維修費時更不小心。這個日常選擇，藏著什麼值得重新觀察的細節？",
+  "act1": "道德風險是指，當行動不易被另一方觀察、部分後果又由別人承擔時，當事人的行為誘因可能改變。\n\n它是資訊與契約的分析概念，常見於保險、僱用與借貸討論；名稱本身不代表已判定誰品德不好。",
+  "act2": "自編示意：租借器材的人知道損壞費用全由別人吸收，因此使用時比自己負擔維修費時更不小心。\n\n例子的重點是責任安排改變了行動誘因，不是說每位受到保障的人，都一定會變得不負責任。",
+  "act3": "它與逆向選擇不同：道德風險看難以監督的行動，逆向選擇看交易前難以辨識的特徵。\n\n評估規則時，可問誰能控制行動、誰承擔後果，以及如何在維持保障的同時讓責任更清楚。",
+  "primary_source_url": "https://openstax.org/books/principles-economics-3e/pages/16-2-insurance-and-imperfect-information",
+  "source_count": 2,
+  "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-052",
+  "published_date": "2026-12-23",
+  "is_test": false,
+  "updated_at": "2026-12-23T21:01:36+08:00"
+}
