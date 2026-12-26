@@ -43,6 +43,13 @@
       "updated_at": "2026-12-18T14:46:57+08:00"
     },
     {
+      "id": "生活科學",
+      "title": "生活科學",
+      "count": 1,
+      "published_date": "2026-12-26",
+      "updated_at": "2026-12-26T21:00:59+08:00"
+    },
+    {
       "id": "society",
       "title": "社會與日常",
       "count": 6,
@@ -65,5 +72,5 @@
     }
   ],
   "next_cursor": null,
-  "total": 9
+  "total": 10
 }
