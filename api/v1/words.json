@@ -1,6 +1,22 @@
 {
   "data": [
     {
+      "id": "062",
+      "title": "間隔效應",
+      "category": "心理與思考",
+      "life_context": "同一堂課的筆記，隔天複習還是隔一週再看，一個月後誰記得更牢？",
+      "summary": "為什麼考前熬夜把筆記重看一遍又一遍，考完沒多久就忘光了？其實大腦記東西的關鍵不在一次讀多久，而在於你怎麼安排中間的空檔。",
+      "act1": "你是不是也習慣考前一天把筆記從頭到尾猛看一遍？其實心理學說的「間隔效應」，就是把練習拆開在不同天做，記得反而更久。\n\n相較於一次塞滿的密集練習，刻意在幾次複習之間隔開幾天，讓大腦有時間消化並把記憶轉成長期保存，每次重新提取也會更有力量。",
+      "act2": "同一堂課的筆記，隔天複習還是隔一週再看，一個月後誰記得更牢？研究發現，課後第八天才複習的大學生，測驗表現比隔天複習高出七個百分點。\n\n臨時抱佛腳只在考前十分鐘內有效，拖久就忘得快；拉開間隔會讓大腦像按下重置鍵，多花一點力氣回想，反而把知識刻進長期記憶。",
+      "act3": "很多人以為考前分三天把進度慢慢看完就算分散學習，但只讀一遍不算數，關鍵在於隔幾天要「重複回頭看」同一份內容。\n\n下次準備考試或背單字時，與其同一晚反覆重讀筆記，不如隔兩天用字卡考自己一次，你會怎麼安排自己的複習空檔？",
+      "primary_source_url": "https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/index.html",
+      "source_count": 2,
+      "url": "https://tooooodayistheday-maker.github.io/what-is-this-word/#term-062",
+      "published_date": "2027-01-02",
+      "is_test": false,
+      "updated_at": "2027-01-02T21:00:54+08:00"
+    },
+    {
       "id": "061",
       "title": "替代文字",
       "category": "設計與無障礙",
@@ -1010,5 +1026,5 @@
     }
   ],
   "next_cursor": null,
-  "total": 63
+  "total": 64
 }
